@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 font-sans">
+  <div class="container mx-auto p-4 max-w-2xl">
+    <h1 class="text-2xl font-bold text-center mb-4">Job Application Tracker</h1>
+
+    <!-- Controls -->
+    <div class="bg-white p-4 rounded shadow mb-4">
+      <input type="text" id="search" placeholder="Search jobs..." class="w-full p-2 border rounded mb-2">
+      <select id="filterStatus" class="w-full p-2 border rounded mb-2">
+        <option value="">All Statuses</option>
+        <option value="Applied">Applied</option>
+        <option value="Interviewing">Interviewing</option>
+        <option value="Offered">Offered</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+      <form id="jobForm" class="space-y-2">
+        <input type="text" id="company" placeholder="Company" class="w-full p-2 border rounded">
+        <input type="text" id="title" placeholder="Job Title" class="w-full p-2 border rounded">
+        <input type="date" id="date" class="w-full p-2 border rounded">
+        <button type="submit" class="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Add Job</button>
+      </form>
+    </div>
+
+    <!-- Job List -->
+    <div id="jobList" class="bg-white p-4 rounded shadow">
+      <h2 class="text-xl font-semibold mb-2">Your Jobs</h2>
+      <ul id="jobs" class="space-y-2"></ul>
+    </div>
+
+    <!-- Job Details -->
+    <div id="jobDetails" class="bg-white p-4 rounded shadow hidden mt-4">
+      <h2 id="jobTitle" class="text-xl font-semibold mb-2"></h2>
+      <p id="jobDate" class="mb-2"></p>
+      <select id="jobStatus" class="w-full p-2 border rounded mb-2">
+        <option value="Applied">Applied</option>
+        <option value="Interviewing">Interviewing</option>
+        <option value="Offered">Offered</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+      <textarea id="jobNotes" placeholder="Add notes..." class="w-full p-2 border rounded mb-2" rows="4"></textarea>
+      <button onclick="saveJobDetails()" class="w-full bg-green-500 text-white p-2 rounded hover:bg-green-600">Save</button>
+      <button onclick="closeDetails()" class="w-full bg-gray-500 text-white p-2 rounded mt-2 hover:bg-gray-600">Close</button>
+    </div>
+
+    <!-- Export/Import -->
+    <div class="mt-4 flex space-x-2">
+      <input type="file" id="importFile" class="hidden" accept=".json">
+      <button onclick="exportJobs()" class="bg-green-500 text-white p-2 rounded hover:bg-green-600">Export Jobs</button>
+      <button onclick="document.getElementById('importFile').click()" class="bg-purple-500 text-white p-2 rounded hover:bg-purple-600">Import Jobs</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
